@@ -12,7 +12,7 @@ interface PersonalInfoFormProps {
 }
 
 export default function PersonalInfoForm({ data, onUpdate }: PersonalInfoFormProps) {
-  const [formData, setFormData] = useState<PersonalInfo>({
+  const [formData, setFormData] = useState<Partial<PersonalInfo>>({
     firstName: "",
     lastName: "",
     email: "",
@@ -33,7 +33,7 @@ export default function PersonalInfoForm({ data, onUpdate }: PersonalInfoFormPro
   ) => {
     const newData = { ...formData, [field]: e.target.value };
     setFormData(newData);
-    onUpdate(newData);
+    onUpdate(newData as PersonalInfo);
   };
 
   return (

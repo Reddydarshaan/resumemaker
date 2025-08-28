@@ -65,7 +65,7 @@ export default function ResumePreview({ resume }: ResumePreviewProps) {
                     <p className="text-primary font-medium">{experience.company || "Company"}</p>
                   </div>
                   <span className="text-sm text-muted-foreground">
-                    {formatDate(experience.startDate)} - {experience.current ? "Present" : formatDate(experience.endDate || "")}
+                    {formatDate(experience.startDate || "")} - {experience.current ? "Present" : formatDate(experience.endDate || "")}
                   </span>
                 </div>
                 {experience.description && (
@@ -99,7 +99,7 @@ export default function ResumePreview({ resume }: ResumePreviewProps) {
                     <p className="text-primary font-medium">{education.university || "University"}</p>
                   </div>
                   <span className="text-sm text-muted-foreground">
-                    {formatDate(education.startDate)} - {formatDate(education.endDate)}
+                    {formatDate(education.startDate || "")} - {formatDate(education.endDate || "")}
                   </span>
                 </div>
                 {education.description && (

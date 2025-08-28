@@ -62,34 +62,34 @@ export const resumesRelations = relations(resumes, ({ one }) => ({
 
 // Personal Info Schema
 export const personalInfoSchema = z.object({
-  firstName: z.string().min(1, "First name is required"),
-  lastName: z.string().min(1, "Last name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(1, "Phone number is required"),
-  address: z.string().min(1, "Address is required"),
-  jobTitle: z.string().min(1, "Job title is required"),
-  summary: z.string().min(1, "Professional summary is required"),
+  firstName: z.string().optional(),
+  lastName: z.string().optional(),
+  email: z.string().optional(),
+  phone: z.string().optional(),
+  address: z.string().optional(),
+  jobTitle: z.string().optional(),
+  summary: z.string().optional(),
 });
 
 // Experience Schema
 export const experienceSchema = z.object({
   id: z.string(),
-  title: z.string().min(1, "Job title is required"),
-  company: z.string().min(1, "Company name is required"),
-  startDate: z.string().min(1, "Start date is required"),
+  title: z.string().optional(),
+  company: z.string().optional(),
+  startDate: z.string().optional(),
   endDate: z.string().optional(),
   current: z.boolean().default(false),
-  description: z.string().min(1, "Job description is required"),
+  description: z.string().optional(),
 });
 
 // Education Schema
 export const educationSchema = z.object({
   id: z.string(),
-  university: z.string().min(1, "University name is required"),
-  degree: z.string().min(1, "Degree is required"),
-  major: z.string().min(1, "Major is required"),
-  startDate: z.string().min(1, "Start date is required"),
-  endDate: z.string().min(1, "End date is required"),
+  university: z.string().optional(),
+  degree: z.string().optional(),
+  major: z.string().optional(),
+  startDate: z.string().optional(),
+  endDate: z.string().optional(),
   description: z.string().optional(),
 });
 

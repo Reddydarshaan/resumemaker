@@ -186,7 +186,7 @@ export async function generatePDF(resume: Resume) {
                     <div class="item-company">${exp.company || "Company"}</div>
                   </div>
                   <div class="item-date">
-                    ${formatDate(exp.startDate)} - ${exp.current ? "Present" : formatDate(exp.endDate || "")}
+                    ${formatDate(exp.startDate || "")} - ${exp.current ? "Present" : formatDate(exp.endDate || "")}
                   </div>
                 </div>
                 ${exp.description ? `
@@ -216,7 +216,7 @@ export async function generatePDF(resume: Resume) {
                     <div class="item-company">${edu.university || "University"}</div>
                   </div>
                   <div class="item-date">
-                    ${formatDate(edu.startDate)} - ${formatDate(edu.endDate)}
+                    ${formatDate(edu.startDate || "")} - ${formatDate(edu.endDate || "")}
                   </div>
                 </div>
                 ${edu.description ? `
